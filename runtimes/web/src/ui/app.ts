@@ -148,10 +148,9 @@ export class App extends LitElement {
 
         if (!this.netplay) {
             runtime.start();
-        }
-
-        if (DEV_NETPLAY) {
-            this.copyNetplayLink();
+            if (DEV_NETPLAY) {
+                this.copyNetplayLink();
+            }
         }
 
         if (configConstants.GAMEDEV_MODE) {

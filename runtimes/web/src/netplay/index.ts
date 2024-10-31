@@ -1,3 +1,4 @@
+import { PLATFORM_DEVELOPER_MODE } from "../config-constants";
 import { State } from "../state";
 import { Runtime } from "../runtime";
 import { RollbackManager, HISTORY_LENGTH } from "./rollback-manager";
@@ -253,11 +254,16 @@ export class Netplay {
         const localPeerId = await this.peerMgr.localPeerId;
 
         const loc = window.location;
-        if (!DEV_NETPLAY && (loc.protocol == "file:"
-            || loc.hostname == "localhost"
-            || loc.hostname == "127.0.0.1"
-            || loc.hostname == "wasm4.org")) {
-            return `https://wasm4.org/netplay/#${localPeerId}`;
+
+        // When developing the WASM4 runtime, we probably want to use our in-development runtime over
+        // the one on wasm4.org, on all peers, so don't re-write "localhost" etc. to "wasm4.org".
+        if (!PLATFORM_DEVELOPER_MODE) {
+            if (loc.protocol == "file:"
+                || loc.hostname == "localhost"
+                || loc.hostname == "127.0.0.1"
+                || loc.hostname == "wasm4.org") {
+                return `https://wasm4.org/netplay/#${localPeerId}`;
+            }
         }
         const url = new URL(loc.href);
         url.searchParams.set('netplay', localPeerId);

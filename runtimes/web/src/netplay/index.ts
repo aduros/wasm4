@@ -252,9 +252,12 @@ export class Netplay {
         // When developing the WASM4 runtime, we probably want to use our in-development runtime over
         // the one on wasm4.org, on all peers, so don't re-write "localhost" etc. to "wasm4.org".
         if (!PLATFORM_DEVELOPER_MODE) {
+            // If the web page is local only (or a non-netplay page on wasm4.org), redirect players
+            // to wasm4.org/netplay/.
             if (loc.protocol == "file:"
                 || loc.hostname == "localhost"
                 || loc.hostname == "127.0.0.1"
+                || loc.hostname == "[::1]"
                 || loc.hostname == "wasm4.org") {
                 return `https://wasm4.org/netplay/#${localPeerId}`;
             }

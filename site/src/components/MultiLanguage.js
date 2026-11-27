@@ -2,7 +2,7 @@ import React, {useState, cloneElement, Children, useRef, useEffect, useLayoutEff
 import Link from '@docusaurus/Link';
 import { useHistory } from 'react-router-dom';
 import clsx from 'clsx';
-import useUserPreferencesContext from '@theme/hooks/useUserPreferencesContext';
+import { useStorageSlot } from '@docusaurus/theme-common';
 
 import "./MultiLanguage.css";
 
@@ -50,7 +50,7 @@ export function Page ({children, hidden, className}) {
  * @type {() => { activeLang: string, updateLang: (nextLang: string) => void}}
  */
 function useLanguageCode() {
-    const {tabGroupChoices, setTabGroupChoices} = useUserPreferencesContext();
+    const [rawLanguagePreference, languagePreference] = useStorageSlot('docusaurus.tab.language');
     const [activeLang, setActiveLang] = useState("assemblyscript");
 
     /**
@@ -61,7 +61,7 @@ function useLanguageCode() {
 
         if(isValid) {
             setActiveLang(value);
-            setTabGroupChoices("language", value);
+            languagePreference.set(value);
         } else if(!isValid) {
             console.warn(`MultilanguageCode: invalid code-lang received: "${value}"`);
         }
@@ -75,7 +75,6 @@ function useLanguageCode() {
     });
 
     const search = (typeof window !== 'undefined' ? window.location.search : '');
-    const rawLanguagePreference = tabGroupChoices.language;
 
     useLayoutEffect(() => {
         const langFromPreferences = normalizeLanguageValue(rawLanguagePreference);

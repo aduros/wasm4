@@ -115,6 +115,7 @@ module.exports = {
       respectPrefersColorScheme: false,
     },
     algolia: {
+      appId: 'BH4D9OD16A',
       apiKey: 'd2a6c52773edfa8a691cbd670d02e0f6',
       indexName: 'wasm4',
     },
@@ -166,7 +167,8 @@ module.exports = {
                               throw new Error("Missing screenshot");
                           }
 
-                          const markdown = await utils.parseMarkdownFile(`static/carts/${slug}.md`, {
+                          const markdownSource = await fs.promises.readFile(`static/carts/${slug}.md`, "utf8");
+                          const markdown = utils.parseMarkdownString(markdownSource, {
                               removeContentTitle: true,
                           });
                           const readme = await markdownRenderer.process(markdown.content);

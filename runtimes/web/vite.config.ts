@@ -51,6 +51,8 @@ export default defineConfig(({ mode }) => {
       WASM4_GAMEDEV_MODE: gamedev_build,
       WASM4_VERSION: JSON.stringify(cliPackageJSON.version),
     },
+    // Makes the dev server 404, instead of forwarding unknown URLs to index.html:
+    appType: "mpa",
   };
 
   return user_config;

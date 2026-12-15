@@ -6,7 +6,7 @@ import * as configConstants from "../config-constants";
 import * as devkit from "../devkit";
 import * as utils from "./utils";
 import * as z85 from "../z85";
-import { Netplay, DEV_NETPLAY } from "../netplay";
+import { Netplay } from "../netplay";
 import { Runtime } from "../runtime";
 import { State } from "../state";
 
@@ -148,9 +148,6 @@ export class App extends LitElement {
 
         if (!this.netplay) {
             runtime.start();
-            if (DEV_NETPLAY) {
-                this.copyNetplayLink();
-            }
         }
 
         if (configConstants.GAMEDEV_MODE) {

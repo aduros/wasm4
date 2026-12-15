@@ -7,12 +7,6 @@ import { ChunkReader, ChunkWriter } from "./chunks";
 import { BitReader, BitWriter } from "./bits";
 import { MovingAverage } from "./moving-average";
 
-/**
- * Flag for easier netplay testing. When this is on, open http://localhost:3000 to immediately start
- * hosting netplay, and http://localhost:3000/#?netplay=host in a second window to connect to it.
- */
-export const DEV_NETPLAY = false;
-
 const SIMULATE_LAG = false;
 
 const MAX_OUTBOUND_INPUTS = 20;

@@ -51,6 +51,31 @@ Example of a template file:
 </html>
 ```
 
+## Embed a cart on your website
+
+If you already host your `.wasm` file, you can use the player on wasm4.org to
+run it inside your page. Replace `https://example.com/cart.wasm` with the public
+URL of your cart.
+
+```html
+<iframe
+  title="My WASM-4 game"
+  src="https://wasm4.org/embed/#?url=https://example.com/cart.wasm"
+  width="480"
+  height="480"
+  allow="fullscreen; gamepad; autoplay"
+  style="border: 0"
+></iframe>
+```
+
+The player runs on `https://wasm4.org`, so your server must allow
+cross-origin requests from that origin. For example, serve the cart with the
+response header `Access-Control-Allow-Origin: https://wasm4.org`.
+
+If your cart URL contains its own query string, use `encodeURIComponent` on the
+cart URL before appending it to `https://wasm4.org/embed/#?url=`. This keeps
+parameters such as `&version=2` part of the cart URL.
+
 ## Bundle to Windows/Mac/Linux executable
 
 Native executables for multiple platforms can also be bundled:

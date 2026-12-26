@@ -10,6 +10,12 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 3000,
       open: '/?url=cart.wasm',
+      headers: {
+        // These COOP and COEP headers allow us to get high-precision time.
+        // https://developer.mozilla.org/en-US/docs/Web/API/Performance/now#security_requirements
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Embedder-Policy": "require-corp", // "credentialless" is also a possibility
+      },
     },
     build: {
       sourcemap: gamedev_build,
@@ -45,6 +51,8 @@ export default defineConfig(({ mode }) => {
       WASM4_GAMEDEV_MODE: gamedev_build,
       WASM4_VERSION: JSON.stringify(cliPackageJSON.version),
     },
+    // Makes the dev server 404, instead of forwarding unknown URLs to index.html:
+    appType: "mpa",
   };
 
   return user_config;

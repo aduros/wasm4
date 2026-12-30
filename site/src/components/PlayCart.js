@@ -1,12 +1,11 @@
 import React from 'react';
 import Layout from '@theme/Layout';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { AspectRatio } from './AspectRatio';
 import { Giscus } from "@giscus/react";
 import { RWebShare } from "react-web-share";
 import { MdSaveAlt, MdShare } from "react-icons/md";
 
-function Embed ({ slug, title, author }) {
+function Embed ({ slug }) {
     let params = "?url="+encodeURIComponent(`/carts/${slug}.wasm`);
     params += "&disk-prefix="+encodeURIComponent(slug);
     // params += "&screenshot="+encodeURIComponent(`/carts/${slug}.png`);
@@ -29,8 +28,6 @@ function Embed ({ slug, title, author }) {
 }
 
 export default function PlayCart ({ cart }) {
-    const {siteConfig} = useDocusaurusContext();
-
     const dateString = new Intl.DateTimeFormat(undefined, {
         day: "numeric",
         month: "long",
@@ -66,7 +63,7 @@ export default function PlayCart ({ cart }) {
                       {author.contactType === 'github' ? (
                         <a
                           className="avatar__photo-link avatar__photo avatar__photo--lg"
-                          href={author.contactUrl} target="_blank"
+                          href={author.contactUrl} target="_blank" rel="noreferrer"
                         >
                           <img src={`https://github.com/${author.contact}.png?size=128`} />
                         </a>
@@ -78,7 +75,7 @@ export default function PlayCart ({ cart }) {
                       <div className="avatar__intro">
                         <div className="avatar__name">
                           {author.contactUrl ? (
-                            <a href={author.contactUrl} target="_blank">{author.name}</a>
+                            <a href={author.contactUrl} target="_blank" rel="noreferrer">{author.name}</a>
                           ) : (
                             author.name
                           )}
@@ -98,7 +95,7 @@ export default function PlayCart ({ cart }) {
                 </div>
 
                 <div className="margin-top--lg">
-                    <small>License: <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA</a></small>
+                    <small>License: <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noreferrer">CC BY-NC-SA</a></small>
                 </div>
 
                 <Giscus

@@ -1,12 +1,8 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import { AspectRatio } from './AspectRatio';
-import { Giscus } from "@giscus/react";
-import { RWebShare } from "react-web-share";
-import { MdSaveAlt, MdShare } from "react-icons/md";
 
 function Embed () {
     const peerId = location.hash.substring(1);

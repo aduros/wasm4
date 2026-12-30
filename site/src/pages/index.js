@@ -38,7 +38,7 @@ function GameJamBanner() {
         <div className="row">
           <div className="col col--12 text--center padding-vert--md">
             <div>
-              <iframe style={{ "maxWidth": "100%" }} width="560" height="315" src="https://www.youtube-nocookie.com/embed/hWGu4SqlRy0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <iframe style={{ "maxWidth": "100%" }} width="560" height="315" src="https://www.youtube-nocookie.com/embed/hWGu4SqlRy0" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
             </div>
             <div>
               <p>A quick video introduction to WASM-4.</p>
@@ -51,7 +51,6 @@ function GameJamBanner() {
 }
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout>
       <HomepageHeader />
